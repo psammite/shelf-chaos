@@ -1,0 +1,4 @@
+import { describe, expect, it } from 'vitest'
+import { ScoringSystem, ratingFor } from './scoring'
+describe('ScoringSystem',()=>{it('increases a chain and expires it',()=>{const s=new ScoringSystem();expect(s.knock('mug',100)).toBe(100);expect(s.break('vase',1500)).toBe(300);s.tick(3600);expect(s.multiplier).toBe(1)});it('does not score the same event twice',()=>{const s=new ScoringSystem();expect(s.knock('book',10)).toBe(100);expect(s.knock('book',20)).toBe(0);expect(s.knocked).toBe(1)});it('caps the multiplier',()=>{const s=new ScoringSystem();for(let i=0;i<8;i++)s.award(String(i),10,i*100);expect(s.multiplier).toBe(5)})})
+describe('ratingFor',()=>{it('uses the requested thresholds',()=>{expect(ratingFor(999)).toBe('Suspiciously Well Behaved');expect(ratingFor(1000)).toBe('Minor Nuisance');expect(ratingFor(2500)).toBe('Certified Menace');expect(ratingFor(5000)).toBe('Household Disaster');expect(ratingFor(7500)).toBe('Agent of Total Chaos')})})

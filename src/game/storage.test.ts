@@ -1,0 +1,4 @@
+import { describe, expect, it } from 'vitest'
+import { defaultSettings, loadBestScore, loadSettings, saveBestScore, saveSettings } from './storage'
+class MemoryStorage { data=new Map<string,string>();getItem(k:string){return this.data.get(k)??null}setItem(k:string,v:string){this.data.set(k,v)} }
+describe('storage',()=>{it('keeps the higher best score',()=>{const s=new MemoryStorage();expect(saveBestScore(400,s)).toBe(400);expect(saveBestScore(200,s)).toBe(400);expect(loadBestScore(s)).toBe(400)});it('round-trips settings',()=>{const s=new MemoryStorage();saveSettings({...defaultSettings,music:true},s);expect(loadSettings(s).music).toBe(true)});it('recovers from invalid settings',()=>{const s=new MemoryStorage();s.setItem('cat-shelf-chaos:settings','nope');expect(loadSettings(s)).toEqual(defaultSettings)})})
